@@ -1,0 +1,30 @@
+[package]
+name = "kh-kube"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+base64 = { workspace = true }
+futures = { workspace = true }
+jiff = { workspace = true }
+k8s-openapi = { workspace = true }
+kh-core = { workspace = true }
+kube = { workspace = true, features = ["aws-lc-rs"] }
+notify = { workspace = true }
+parking_lot = { workspace = true }
+reqwest = { workspace = true, features = ["socks"] }
+serde = { workspace = true }
+serde-saphyr = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+tokio = { workspace = true }
+tracing = { workspace = true }
+uuid = { workspace = true }
+
+[dev-dependencies]
+axum = { workspace = true }
+
+[lints]
+workspace = true

@@ -1,0 +1,66 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/kh-core",
+    "crates/kh-kube",
+    "crates/kh-helm",
+    "crates/kh-terminal",
+    "crates/kh-app",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+repository = "https://github.com/chess-li/kube-horizon"
+
+[workspace.lints.cargo]
+# Workspace dependencies for M1-M6 are declared up front for version unification;
+# allow unused workspace entries so cargo 1.100.0 stays warning-free across
+# incremental milestones while preserving per-crate unused_dependencies checks.
+unused_workspace_dependencies = "allow"
+
+[workspace.dependencies]
+kh-core = { path = "crates/kh-core" }
+kh-kube = { path = "crates/kh-kube" }
+kh-helm = { path = "crates/kh-helm" }
+kh-terminal = { path = "crates/kh-terminal" }
+gpui-kit = { version = "1.1.0", features = ["tree-sitter", "tree-sitter-yaml"] }
+kube = { version = "5.3.0", features = ["runtime", "derive", "ws", "client", "rustls-tls", "ring", "gzip", "oidc", "oauth", "proxy", "jsonpatch"] }
+k8s-openapi = { version = "0.29.0", features = ["v1_33"] }
+tokio = { version = "1.55.0", features = ["rt-multi-thread", "macros", "sync", "time", "process", "io-util", "net"] }
+futures = "0.3"
+reqwest = { version = "0.13.5", default-features = false, features = ["rustls", "json", "gzip", "stream"] }
+portable-pty = "0.9.0"
+vt100 = "0.18.1"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+serde-saphyr = "2.2"
+rusqlite = "0.44.0"
+directories = "6.0.0"
+notify = "9.0.1"
+jiff = "1.1"
+anyhow = "1.0"
+thiserror = "2.0"
+tracing = "0.1"
+tracing-subscriber = "0.3"
+base64 = "0.23.1"
+regex = "1.13.2"
+uuid = { version = "1.30.0", features = ["v4", "serde"] }
+flate2 = "1.1.11"
+tar = "0.4.47"
+parking_lot = "0.12"
+mimalloc = "3.7.3"
+axum = "0.8.9"
+wiremock = "0.6.5"
+md5 = "0.8.1"
+
+[patch.crates-io]
+calloop = { git = "https://github.com/zed-industries/calloop", rev = "3759371fee14c40066d64777e2a36b6ffcc22590" }
+khronos-egl = { git = "https://github.com/zed-industries/khronos-egl", rev = "42214b36347b108fd9630ca6254b96dde59e04fe" }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = "symbols"
+opt-level = "s"

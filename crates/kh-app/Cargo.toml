@@ -1,0 +1,39 @@
+[package]
+name = "kh-app"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[[bin]]
+name = "kube-horizon"
+path = "src/main.rs"
+
+[features]
+default = []
+driver = ["gpui-kit/driver"]
+driver-in-release = ["gpui-kit/driver-in-release"]
+
+[dependencies]
+base64 = { workspace = true }
+directories = { workspace = true }
+gpui-kit = { workspace = true }
+jiff = { workspace = true }
+kh-core = { workspace = true }
+kh-helm = { workspace = true }
+kh-kube = { workspace = true }
+kh-terminal = { workspace = true }
+mimalloc = { workspace = true }
+parking_lot = { workspace = true }
+serde-saphyr = { workspace = true }
+serde_json = { workspace = true }
+tokio = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+uuid = { workspace = true }
+
+[dev-dependencies]
+gpui-kit = { workspace = true, features = ["test-support"] }
+
+[lints]
+workspace = true
